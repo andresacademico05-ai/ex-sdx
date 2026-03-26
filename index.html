@@ -1,0 +1,14 @@
+<input id="q" placeholder="Pregunta sobre SDX">
+<button onclick="enviar()">Preguntar</button>
+<pre id="r"></pre>
+<script>
+async function enviar() {
+ const pregunta = document.getElementById("q").value;
+ const res = await fetch("https://script.google.com/macros/s/AKfycbxex6sqmLkkm2gQzfTsBZe0405d3cBOe6ub5bFrQ0CFDX2Xd4CEEX_VwIt3GnkODLK-/exec", {
+   method: "POST",
+   body: JSON.stringify({ pregunta })
+ });
+ const data = await res.json();
+ document.getElementById("r").innerText = data.respuesta;
+}
+</script>
